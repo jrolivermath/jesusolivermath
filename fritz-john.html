@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Global existence for a Fritz John equation in expanding FLRW spacetimes</title>
+<meta name="description" content="Why expansion of the universe can stabilize waves: a plain summary, the main theorem and an interactive animation for the 2026 paper by Costa, Oliver and Rossetti.">
+<meta name="citation_title" content="Global existence for a Fritz John equation in expanding FLRW spacetimes">
+<meta name="citation_author" content="Costa, João L.">
+<meta name="citation_author" content="Oliver, Jesús">
+<meta name="citation_author" content="Rossetti, Flavio">
+<meta name="citation_publication_date" content="2026/03/04">
+<meta name="citation_arxiv_id" content="2603.02307">
+<link rel="canonical" href="https://jesusolivermath.com/fritz-john">
+<meta property="og:title" content="Why an expanding universe helps waves survive">
+<meta property="og:description" content="In a still universe, even a small wave can blow up. Any amount of steady expansion changes that. A plain summary, the theorem and an animation to play with.">
+<meta property="og:url" content="https://jesusolivermath.com/fritz-john">
+<meta property="og:image" content="https://jesusolivermath.com/ball-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='15' fill='%23d50032'/%3E%3Ccircle cx='15' cy='15' r='9.5' fill='%23fff'/%3E%3Ccircle cx='15' cy='15' r='5' fill='%231b54d8'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500..800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=STIX+Two+Text:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1029);--ink:light-dark(#11152e,#f1f2fb);--soft:light-dark(#4a4f6b,#b5bad6);--line:light-dark(#d5d8e6,#2c3358);
+--blue:light-dark(#1b3fc4,#1c3392);--link:light-dark(#1b3fc4,#9db2ff);--sun:light-dark(#ffc928,#c3e1f3);--red:light-dark(#d5311a,#8f2212);
+--c1:light-dark(#1b3fc4,#5b7cff);--c2:#ffc928;--c3:light-dark(#e2391f,#ff5a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.5 "Alegreya Sans","Gill Sans",Calibri,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,.sub,.wish,.say dd{font-family:Alegreya,"Iowan Old Style",Georgia,serif;font-weight:700}
+h1,h2{line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,3.8vw,50px)}h2{font-size:clamp(31px,3.4vw,43px);max-width:19em}
+h3{font-size:19px;line-height:1.25}h4{font-size:18px;line-height:1.3;font-weight:700}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.lead{max-width:62ch;margin-top:18px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:4px 24px;align-items:center;padding:0 max(5vw,16px,calc((100vw - 1240px)/2));overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:16px;min-height:52px;display:flex;align-items:center}nav a:first-child{font-weight:750;margin-right:auto}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:calc(max(5vw,16px,(100vw - 1240px)/2) + min(310px,32vw)) minmax(0,1fr);min-height:min(700px,84vh);padding-bottom:24px}
+.say{padding:clamp(28px,4vw,64px) clamp(16px,2vw,32px) clamp(28px,4vw,64px) max(5vw,16px,calc((100vw - 1240px)/2));align-self:center}
+.say p{margin-top:14px;font-size:18px;line-height:1.5}
+.say dl{margin:28px 0 0}.say dt{font-size:16.5px;color:light-dark(#c42a15,#ff8a72);font-weight:700;margin-top:18px}.say dd{margin:2px 0 0;font-size:22px;line-height:1.2;text-wrap:balance}
+.art{position:relative;display:flex;flex-direction:column}
+canvas{display:block;width:100%;flex:1;height:0;min-height:280px;cursor:crosshair;touch-action:pan-y}
+/* The art is a circle that fills the space it has, up to a size that keeps the controls in view */
+.frame{flex:1;display:grid;place-items:center;margin:20px 24px 10px 4px}
+#wave{aspect-ratio:1;width:min(100%,clamp(300px,64vh,680px));height:auto;min-height:0}
+.after{padding:8px 16px 0;font-size:16px;line-height:1.35;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:10px 16px;font-size:15px;border-bottom:1px solid var(--line)}
+.ctl label{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-height:44px}.ctl input{flex:1;accent-color:var(--c1);height:44px}
+button{font:inherit;color:var(--ink);background:none;border:1.5px solid var(--ink);min-height:44px;padding:0 18px;cursor:pointer}button:hover{background:var(--ink);color:var(--bg)}
+output{min-width:9.5em;font-variant-numeric:lining-nums tabular-nums}
+.story{background:var(--sun);color:#070a18}.tell{font-size:20px;font-weight:500}.story figcaption{font-size:17px;font-weight:500}
+.tell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:28px;max-width:1120px}
+.pics{display:flex;gap:16px;margin-top:44px}figure img{display:block;width:100%;height:auto}figcaption{font-size:16px;line-height:1.3;margin-top:8px}
+.tell p+p{margin-top:16px}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);background:#0b1030;color:#eef0fb;margin-top:32px}
+.sheet{position:relative;min-height:440px}.lab canvas{cursor:default;position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.sheet output,.sheet button,.sheet strong{position:absolute;top:16px}.sheet output{left:18px}.sheet button{right:16px;color:#fff;border-color:#fff}.sheet button:hover{background:#fff;color:#0b1030}
+.sheet strong{left:18px;top:46px;color:#ff7a5c;font:700 34px/1 Alegreya,Georgia,serif}
+.side{display:grid;grid-template-rows:1.25fr 1fr;border-left:1px solid #2c3565}.side figure{position:relative;padding:12px 16px}.side figure+figure{border-top:1px solid #2c3565}.side figcaption{position:relative;margin:0;z-index:1}
+.stops{display:block;width:calc(66.667% + 28px);margin:22px auto 0;height:44px;appearance:none;background:linear-gradient(var(--ink),var(--ink)) center/calc(100% - 28px) 3px no-repeat;cursor:pointer}
+.stops::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--c3);border:0}.stops::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--c3);border:0}
+.cases{display:grid;grid-template:auto auto/repeat(3,minmax(0,1fr));grid-auto-flow:column;gap:0 32px;margin-bottom:18px}.cases button{border:0;padding:0;font-weight:700;font-size:20px}.cases button:hover{background:none;color:var(--ink);text-decoration:underline}
+.cases p{font-size:17px;line-height:1.4;color:var(--soft)}.cases .on{color:var(--ink)}.cases button.on{color:light-dark(#c42a15,#ff8a72)}
+.trio svg{width:100%;height:auto;display:block;background:light-dark(#f1f3fb,#151b3d)}.trio h3{margin:14px 0 4px}.trio p{font-size:16px;color:var(--soft)}
+.eq{font-family:"STIX Two Text",Georgia,serif;font-style:italic;white-space:nowrap}
+.big{font-size:clamp(20px,2.6vw,27px);margin:10px 0 16px}mark{background:#ffc928;color:#11152e;padding:4px 6px}
+.go{margin-top:14px;font-size:18.5px;font-weight:700}
+.feat{--fill:#ff6a4a;--on:#0b1030;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;margin-top:34px;background:#0b1030;color:#eef0fb;border:1px solid #2c3565;text-decoration:none}.feat img{display:block;width:100%;height:auto}.feat>span{padding:26px 40px 26px 20px}.feat b{display:block;font:700 clamp(30px,3.4vw,44px)/1.05 Alegreya,Georgia,serif}.feat span span{display:block;margin-top:12px;max-width:34em}.feat i{display:inline-block;margin-top:20px;padding:11px 22px;background:var(--fill);color:var(--on);font-style:normal;font-weight:700}.feat:hover{color:#eef0fb}.feat:hover i{text-decoration:underline}@media(max-width:680px){.feat{grid-template-columns:minmax(0,1fr)}.feat>span{padding:4px 20px 26px}}
+.sub{font-size:30px;margin:56px 0 8px}
+.pap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.pap li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}.pap h4{font-size:17px}.pap .src{font-size:15.5px;margin-top:2px}
+.pap p{margin-top:3px}.src{color:var(--soft);font-size:16.5px}
+.kids{background:var(--blue);color:#fff}.kids a{color:#fff}
+.kids ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;margin-top:26px}.kids h2{font-size:clamp(30px,3.2vw,40px)}.kids h3{font-size:18px}.kids .wish{font-size:23px}.kids{padding-block:clamp(36px,4vw,56px)}
+.kids ul p{font-size:16px;line-height:1.4;margin-top:1px}.now{color:#ffd65c;font-weight:700}
+.wish{margin-top:36px!important;color:#ffd65c;font-size:20px}.kids .adv{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px;gap:10px 48px;font-size:clamp(17px,1.7vw,20px);line-height:1.3;font-weight:700}
+.drop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin:36px 0 10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px;font-size:16px}
+.bar{height:38px;white-space:nowrap;min-width:max-content;padding-right:10px;display:flex;align-items:center;padding-left:12px;font-weight:700;color:#fff;background:light-dark(#1b3fc4,#3553cf)}.bar.b{background:#ffc928;color:#11152e}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}
+.two li{padding:14px 0;border-top:1px solid var(--line)}.two .talk li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}.talk span+span{grid-column:2;color:var(--soft);font-size:15.5px}
+.two li p{color:var(--soft);font-size:15.5px}
+.strip{height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='44'%3E%3Ccircle cx='12' cy='22' r='3.7' fill='%23d50032'/%3E%3Ccircle cx='36' cy='22' r='5.9' fill='%23d50032'/%3E%3Ccircle cx='60' cy='22' r='7.8' fill='%23d50032'/%3E%3Ccircle cx='84' cy='22' r='9.2' fill='%23d50032'/%3E%3Ccircle cx='108' cy='22' r='9.9' fill='%23d50032'/%3E%3Ccircle cx='132' cy='22' r='9.9' fill='%23d50032'/%3E%3Ccircle cx='156' cy='22' r='9.2' fill='%23d50032'/%3E%3Ccircle cx='180' cy='22' r='7.8' fill='%23d50032'/%3E%3Ccircle cx='204' cy='22' r='5.9' fill='%23d50032'/%3E%3Ccircle cx='228' cy='22' r='3.7' fill='%23d50032'/%3E%3Ccircle cx='252' cy='22' r='3.7' fill='%231b54d8'/%3E%3Ccircle cx='276' cy='22' r='5.9' fill='%231b54d8'/%3E%3Ccircle cx='300' cy='22' r='7.8' fill='%231b54d8'/%3E%3Ccircle cx='324' cy='22' r='9.2' fill='%231b54d8'/%3E%3Ccircle cx='348' cy='22' r='9.9' fill='%231b54d8'/%3E%3Ccircle cx='372' cy='22' r='9.9' fill='%231b54d8'/%3E%3Ccircle cx='396' cy='22' r='9.2' fill='%231b54d8'/%3E%3Ccircle cx='420' cy='22' r='7.8' fill='%231b54d8'/%3E%3Ccircle cx='444' cy='22' r='5.9' fill='%231b54d8'/%3E%3Ccircle cx='468' cy='22' r='3.7' fill='%231b54d8'/%3E%3C/svg%3E") center/auto repeat-x}
+footer{background:var(--red);color:#fff}footer a{color:#fff}
+.mail{display:inline-block;font-size:clamp(20px,3vw,30px);font-weight:700;margin-top:24px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:28px}.links a{min-height:44px;display:flex;align-items:center}
+@media(max-width:960px){.kids ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.frame{margin:0 max(5vw,16px) 6px}.pap{grid-template-columns:minmax(0,1fr)}.pics{flex-wrap:wrap}.pics figure:first-child{flex:1 1 100%!important}.hero,.tell,.drop,.two{grid-template-columns:minmax(0,1fr)}.say{padding-inline:max(5vw,16px)}canvas{flex:none;height:48vh}.lab{grid-template-columns:minmax(0,1fr)}.sheet{min-height:340px}.side{border-left:0;border-top:1px solid #2c3565;grid-template:300px/repeat(2,minmax(0,1fr))}.side figure{padding:10px}.side figure+figure{border-top:0;border-left:1px solid #2c3565}.side figcaption{font-size:14px}.cases{gap:0 10px}.cases button{grid-row:1;font-size:17px;line-height:1.15}.cases p{grid-row:2;grid-column:1/-1;display:none}.cases p.on{display:block}}
+@media(max-width:560px){.kids ul,.kids .adv{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.page{padding-top:clamp(26px,4vw,56px)}.page h1{max-width:21em;font-size:clamp(32px,3.8vw,48px)}.by{margin-top:14px;font-size:20px}
+.get{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:10px}.get a{min-height:44px;display:flex;align-items:center;font-weight:700}
+.sum{font:500 clamp(21px,2.1vw,26px)/1.42 Alegreya,Georgia,serif;max-width:46em;margin-top:18px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 64px}
+.thm{font-family:"STIX Two Text",Georgia,serif;font-size:19px;line-height:1.6;margin-top:14px}.thm i,.m{font-style:italic}.thm .show{text-align:center;margin:12px 0;font-size:20px;line-height:1.75}.thm .show span{white-space:nowrap}.thm+.src{margin-top:16px}
+.duel{--up:255,180,32;--down:52,140,255;--flat:21,30,82;--wire:190,202,255;--hot:#ff6a4a;--cool:#9db7ff;--note:#c5ccee;--rule:#2c3565;--hotcore:255,250,225;--inner:255,96,72;margin-top:0}.duel .lab{margin-top:0}
+.duel .sheet{min-height:min(600px,72vh)}#skin{cursor:grab;touch-action:pan-y}#skin:active{cursor:grabbing}#skin:focus-visible{outline:2px solid currentColor;outline-offset:-4px}.tip{position:absolute;bottom:12px;pointer-events:none}#news{left:18px;max-width:66%;font-weight:700;line-height:1.25}#tip{right:16px;font-size:15px}
+.watch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 40px;margin:18px 0 20px;padding:0;list-style:none;font-size:17px;line-height:1.4}.watch b{display:block;font-size:18.5px}.watch b::before{content:"";display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:9px;vertical-align:-1px;background:rgb(var(--chip));border:1px solid light-dark(#0003,#fff5)}@media(max-width:820px){.watch{grid-template-columns:minmax(0,1fr)}}#ball{scroll-margin-top:70px}.duel .side{grid-template:minmax(260px,1fr)/minmax(0,1fr)}
+.dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px;margin-top:22px}.dials label{display:block}.dials output{min-width:0}.dials small{display:flex;justify-content:space-between;font-size:15.5px;color:var(--soft)}
+.dials input{display:block;width:100%;height:44px;margin:0;appearance:none;background:linear-gradient(var(--ink),var(--ink)) center/calc(100% - 26px) 3px no-repeat;cursor:pointer}
+.dials input::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--c3);border:0}.dials input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--c3);border:0}
+.fate{font:700 clamp(21px,2.1vw,25px)/1.3 Alegreya,Georgia,serif;margin:18px 0 10px}@media(max-width:900px){.fate{min-height:2.6em}}
+details{margin-top:44px;max-width:80ch}summary{cursor:pointer;font-weight:700;line-height:44px}pre{font:15px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;margin:8px 0 14px}
+details+details{margin-top:4px}
+@media(max-width:820px){.pair{grid-template-columns:minmax(0,1fr)}}@media(max-width:820px){.dials{grid-template-columns:minmax(0,1fr)}}@media(max-width:680px){.duel .side{border-left:0}.duel .sheet{min-height:400px}}@media(max-width:560px){.thm .show{font-size:18px}}
+/* White version: black type on a light gray, one small accent in East Bay red. The animations sit on white panels so their grays stay clear. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ebebeb;--ink:#0a0a0a;--soft:#4d4d4d;--line:#c4c4c4;--link:#0a0a0a;--eb:#d50032;--blue:var(--bg);--sun:var(--bg);--red:var(--bg);--c1:#0a0a0a;--c3:var(--eb)}
+.band{padding-block:clamp(40px,5vw,68px)}.story,.kids,main>#research,main>#teaching{border-top:1px solid var(--line)}
+.kids,.kids a,footer,footer a{color:var(--ink)}.kids .now{color:var(--soft);font-weight:500;font-style:italic}.kids .wish{color:var(--ink)}
+.say dt,.cases button.on{color:var(--eb)}a:hover{color:var(--eb)}
+.lab{background:#fff;color:var(--ink);border:1px solid var(--line)}.side,.side figure+figure{border-color:var(--line)!important}
+.sheet button{color:var(--ink);border-color:var(--ink)}.sheet button:hover{background:var(--ink);color:#fff}.sheet strong{color:var(--eb)}
+mark{background:none;color:var(--eb);padding:0}.bar{background:var(--eb);color:#fff}.bar.b{background:#c9c9c9;color:#0a0a0a}
+.duel{--up:213,0,50;--down:56,56,56;--flat:246,246,246;--wire:40,40,40;--hot:#d50032;--cool:#0a0a0a;--note:#4d4d4d;--rule:#dcdcdc;--hotcore:90,0,20;--inner:27,84,216}
+.story,.kids{color:#0a0a0a;background:#ecd0cd;border-top:0!important}.kids .now{color:#3d3d3d}main>#teaching{border-top:0}
+footer{background:#ecd0cd}
+/* Red accents on the gray sections: the art's slider and the years */
+.ctl input{accent-color:var(--eb)}.yr,.talk li>:first-child{color:var(--eb)}
+/* The story reads better lighter and smaller here than on the colorful page */
+.story .tell{font-size:inherit;font-weight:inherit}.story .pics figcaption{font-size:16px;font-weight:inherit}
+.feat{--fill:var(--eb);--on:#fff;background:#fff;color:var(--ink);border:1px solid var(--line)}.feat:hover{color:var(--ink)}
+</style></head><body>
+<nav aria-label="Sections"><a href="index.html">Jesús Oliver</a><a href="index.html#story">Story</a><a href="index.html#research">Research</a><a href="index.html#students">Students</a><a href="index.html#teaching">Teaching</a><a href="index.html#contact">Contact</a></nav>
+<main class="band page">
+<h1>Global existence for a Fritz John equation in expanding FLRW spacetimes</h1>
+<p class="by">João L. Costa, Jesús Oliver and Flavio Rossetti. <span class="src">Preprint, March 2026</span></p>
+<div class="get"><a href="https://arxiv.org/abs/2603.02307">arXiv</a><a href="https://arxiv.org/pdf/2603.02307">PDF</a><a href="fritz-john-slides.pdf">Slides</a><a href="waves.html#weak">Three universes</a></div>
+
+<h2 class="sub">Why expansion can stabilize a wave</h2>
+<p class="sum">In a universe that stands still, even a tiny wave that feeds on its own motion can grow until it blows up. When space expands, the wave loses energy to the expansion while it also spreads out and thins, and together these two effects can hold the growth in check. We prove that for one famous equation any steady expansion, however slow, is enough: every sufficiently small wave lasts forever.</p>
+
+<h2 class="sub" id="ball">Try it in 3D: can you stop the blow-up?</h2>
+<p class="lead" style="margin-top:4px">This ball of space is cut open so you can see inside. Look for two waves, one behind the other, moving outward as round shells.</p>
+<div class="duel" id="duel"><ul class="watch">
+<li style="--chip:var(--up)"><b>Outer wave</b>Leaves right away. With no expansion it feeds on its own motion, growing thinner and stronger until it blows up.</li>
+<li style="--chip:var(--down)"><b>The gap</b>Here ∂<sub>t</sub>φ has the opposite sign. It separates the two waves. When a blow-up is coming, the gap closes first.</li>
+<li style="--chip:var(--inner)"><b>Inner wave</b>Falls into the center, passes through, and comes back out. It moves as fast as the outer wave, so it follows but never catches up. With enough expansion it hardly appears.</li></ul>
+<div class="lab">
+<div class="sheet"><canvas id="skin" tabindex="0" role="img" aria-label="A translucent ball of space, cut open, with a wave spreading outward inside it as round shells. Drag or use the arrow keys to turn it."></canvas><output id="grown"></output><strong id="bang" hidden>Blow-up</strong><button id="run" type="button">Pause</button><span class="tip" id="news"></span><span class="tip" id="tip">Drag to turn</span></div>
+<div class="side"><figure><figcaption>Largest value of |<span class="eq">∂<sub>t</sub>φ</span>| over time</figcaption><canvas id="trace" role="img" aria-label="The strength of the wave over time on a logarithmic scale, next to the same wave with no expansion. The result is given in words below."></canvas></figure></div>
+</div></div>
+<p class="lead" style="margin-top:20px">Now try to stop the blow-up: turn up the expansion, or make the wave smaller.</p>
+<div class="dials"><label for="pp"><span>Expansion, <b><span class="eq">p</span> = <output id="pv" for="pp">0</output></b></span><input id="pp" type="range" min="0" max="1" step="0.05" value="0"><small><span>None</span><span>Faster</span></small></label>
+<label for="aa"><span>Size of the starting wave, <b><output id="av" for="aa">6</output></b></span><input id="aa" type="range" min="2" max="8" step="0.5" value="6"><small><span>Smaller</span><span>Larger</span></small></label>
+<label for="oo"><span>Cut the ball open</span><input id="oo" type="range" min="0" max="180" step="2" value="120"><small><span>Closed</span><span>In half</span></small></label></div>
+<p class="fate" id="fate" role="status"></p>
+<p class="src">Your browser solves the paper’s equation each time you move a slider, from <span class="eq">t</span> = 1 to 20. The theorem says that for every <span class="eq">p</span> &gt; 0, a small enough wave never blows up. A large one still can, and this is a numerical illustration. Stronger color means a larger |∂<sub>t</sub>φ|. The grid stretches with space, and the edge of the ball is only where the picture stops.</p>
+
+<div class="pair"><section><h2 class="sub">The theorem</h2>
+<div class="thm">
+<p>Let 0 &lt; <i>p</i> ≤ 1 and <i>t</i><sub>0</sub> &gt; 0, and let space expand like <i>t<sup>p</sup></i>:</p>
+<p class="show"><span><b>g</b><sub><i>p</i></sub> = −<i>dt</i>² + <i>t</i><sup>2<i>p</i></sup> (<i>dx</i><sub>1</sub>² + <i>dx</i><sub>2</sub>² + <i>dx</i><sub>3</sub>²)</span></p>
+<p>If the smooth, compactly supported data <i>φ</i><sub>0</sub>, <i>φ</i><sub>1</sub> on ℝ³ are sufficiently small, then</p>
+<p class="show"><span>□<sub><b>g</b><sub><i>p</i></sub></sub> <i>φ</i> = (∂<sub><i>t</i></sub><i>φ</i>)²,</span><br><span><i>φ</i>(<i>t</i><sub>0</sub>, ·) = <i>φ</i><sub>0</sub>,&ensp; ∂<sub><i>t</i></sub><i>φ</i>(<i>t</i><sub>0</sub>, ·) = <i>φ</i><sub>1</sub></span></p>
+<p>has a unique smooth solution for all <i>t</i> ≥ <i>t</i><sub>0</sub>, and</p>
+<p class="show"><span>|∂<sub><i>t</i></sub><i>φ</i>| + <i>t</i><sup>−<i>p</i></sup> |∇<sub><i>x</i></sub><i>φ</i>| ≤ <i>C</i>(<i>p</i>) / <i>t</i>,</span></p>
+<p>where <i>C</i>(<i>p</i>) → ∞ as <i>p</i> → 0.</p></div>
+<p class="src">A short form of Theorem 2.4, which also says exactly what “small” means and bounds higher derivatives.</p></section>
+<section><h2 class="sub">What it changes</h2>
+<ul class="two" style="display:block"><li><h3>No expansion, <span class="eq">p</span> = 0</h3><p>Fritz John showed in 1981 that every nontrivial solution with smooth, compactly supported data blows up in finite time.</p></li>
+<li><h3>Weak expansion, 0 &lt; <span class="eq">p</span> ≤ 1</h3><p>This paper. It includes a universe filled with radiation (<span style="white-space:nowrap"><span class="eq">p</span> = 1/2</span>) and one filled with dust (<span style="white-space:nowrap"><span class="eq">p</span> = 2/3</span>).</p></li>
+<li><h3>Rapid expansion, <span class="eq">p</span> &gt; 1</h3><p>Small solutions last forever by our <a href="https://doi.org/10.1007/s00023-023-01319-9">2023 paper</a> with Anne T. Franzen. Together, the two papers cover every <span class="eq">p</span> &gt; 0.</p></li></ul></section></div>
+
+<details><summary>Abstract</summary><p>We study the family of semilinear wave equations <span class="eq">□<sub>g<sub>p</sub></sub>φ = (∂<sub>t</sub>φ)²</span>, on fixed expanding FLRW spacetimes, having ℝ³ spatial slices and undergoing a power law expansion, with scale factor <span class="eq">a(t) = t<sup>p</sup></span>, 0 &lt; <span class="eq">p</span> ≤ 1. This is a natural generalization to a non-stationary background of a famous Fritz John “blow-up” equation in ℝ<sup>1+3</sup> (corresponding to <span class="eq">p</span> = 0, i.e. the case in which <span class="eq">g<sub>0</sub></span> is the Minkowski metric).</p>
+<p style="margin-top:10px">While, in Minkowski spacetime (<span class="eq">p</span> = 0), non-trivial solutions to this equation are known to diverge in finite time, here we prove that, on the referred FLRW backgrounds (0 &lt; <span class="eq">p</span> ≤ 1), sufficiently small, smooth, and compactly supported initial data yield global-in-time solutions to the future. Previous work, co-authored by the first two authors, considered accelerated expanding spacetimes (<span class="eq">p</span> &gt; 1) and relied on the integrability of the inverse of the scale factor to establish future global well-posedness. In the current work, where such an integrability condition is lacking, we rely on a vector field method that captures and combines dispersive estimates with the spacetime expansion to control the solution and suppress the nonlinear blow-up mechanism. To achieve this, we commute the Laplace-Beltrami operator with a boosts-free subset of the Poincaré algebra and employ Klainerman-Sideris types of inequalities.</p>
+<p style="margin-top:10px">Our strategy is general and is developed to handle the non-stationary nature of FLRW spacetimes. While we focus solely on this Fritz John type of equation, which serves as a prototype to study blow-up of non-linear waves, our approach provides a rigorous proof of the regularizing effects of spacetime expansion and can be exploited for a wider range of applications and nonlinearities.</p>
+<p style="margin-top:10px">A consequence of our result is small data global existence for a class of wave equations with scale-invariant, time-dependent damping terms and quadratic time-derivative non-linearity in ℝ<sup>1+3</sup>. This case lies in a range left open in the literature on the Glassey exponent for scale-invariant damped wave equations.</p></details>
+<details><summary>Cite this paper</summary><pre>@misc{CostaOliverRossetti2026,
+  title  = {Global existence for a {Fritz John} equation in expanding {FLRW} spacetimes},
+  author = {Costa, Jo{\~a}o L. and Oliver, Jes{\'u}s and Rossetti, Flavio},
+  year   = {2026},
+  eprint = {2603.02307},
+  archivePrefix = {arXiv},
+  primaryClass  = {gr-qc}
+}</pre></details>
+<p class="src" style="margin-top:20px">Presented at the <a href="https://wp.math.berkeley.edu/apde/2026/03/06/jesus-oliver-cal-state-east-bay/">UC Berkeley Analysis and PDE Seminar</a>, March 9, 2026. Jesús Oliver was partially supported by an AMS-Simons Research Enhancement Grant for PUI Faculty.</p>
+</main>
+<script>
+{
+// box(phi) = (d_t phi)^2 on ds^2 = -dt^2 + t^(2p) dx^2, three space dimensions, radial, from t = 1 with -phi = size*exp(-r^2) at rest.
+// With w = -r*phi and v = w_t:  v_t = t^(-2p) w_rr - (3p/t) v + v^2/r.  Runge-Kutta in time, centered differences in r.
+const $=i=>document.getElementById(i),DR=.025,DT=DR/2,KEEP=4,END=20,N=Math.round(22/DR),mk=()=>new Float64Array(N);
+const w=mk(),v=mk(),a1=mk(),a2=mk(),a3=mk(),a4=mk(),x=mk(),y=mk();
+const solve=(p,size)=>{const peak=[],frames=[];let t=1,boom=0;v.fill(0);for(let i=0;i<N;i++)w[i]=i*DR*size*Math.exp(-((i*DR)**2));
+ const acc=(t,w,v,a)=>{const c=t**(-2*p)/DR/DR,d=3*p/t;for(let i=1;i<N-1;i++)a[i]=c*(w[i+1]-2*w[i]+w[i-1])-d*v[i]+v[i]*v[i]/(i*DR)};
+ for(let n=0;t<END;n++){let m=0;for(let i=1;i<N;i++){const q=Math.abs(v[i])/(i*DR);if(!(q<=m))m=q}
+  if(!(m<150)){boom=t;break}
+  if(n%KEEP===0){const f=new Float32Array(N>>1);for(let i=1;i<f.length;i++)f[i]=v[2*i]/(2*i*DR);f[0]=v[1]/DR;frames.push(f);peak.push(m)}
+  acc(t,w,v,a1);for(let i=0;i<N;i++){x[i]=w[i]+DT/2*v[i];y[i]=v[i]+DT/2*a1[i]}
+  acc(t+DT/2,x,y,a2);for(let i=0;i<N;i++){x[i]=w[i]+DT/2*y[i];y[i]=v[i]+DT/2*a2[i]}
+  acc(t+DT/2,x,y,a3);for(let i=0;i<N;i++){x[i]=w[i]+DT*y[i];y[i]=v[i]+DT*a3[i]}
+  acc(t+DT,x,y,a4);for(let i=0;i<N;i++){w[i]+=DT*v[i]+DT*DT/6*(a1[i]+a2[i]+a3[i]);v[i]+=DT/6*(a1[i]+2*a2[i]+2*a3[i]+a4[i])}
+  t+=DT}
+ return{p,size,peak,frames,boom}};
+const STEP=KEEP*DT,still={},base=s=>still[s]||(still[s]=solve(0,s));   // the same wave with no expansion, kept for comparison
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,tone=n=>getComputedStyle($('duel')).getPropertyValue(n).trim();
+let R=base(6),time=1,hold=0,run=!calm,seen=false,last=0,due=false;
+const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return[g,r.width,r.height]};
+const at=()=>Math.min(R.frames.length-1,Math.round((time-1)/STEP)),stop=()=>1+(R.frames.length-1)*STEP;
+// The solution depends only on t and r, so each pixel's ray is stepped through the ball and u(r) is looked up in a small table.
+const BALL=8,LEN=BALL/(2*DR)+2|0,cv=$('skin'),gl=cv.getContext('webgl2',{premultipliedAlpha:true,antialias:false});let U={},yaw=-.5,pitch=.42,ready=false;
+const VERT=`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0.,1.);}`;
+const FRAG=`#version 300 es
+precision highp float;precision highp sampler2D;
+uniform sampler2D tab;uniform vec2 res;uniform mat3 rot;uniform float zoom,gap,cell;uniform int len;uniform vec3 up,down,base,wire,core,inner;uniform float gate;out vec4 O;
+const float B=${BALL}.,EYE=4.6;
+float val(float r){float s=r/cell;int i=min(int(s),len-2);return mix(texelFetch(tab,ivec2(i,0),0).r,texelFetch(tab,ivec2(i+1,0),0).r,s-float(i));}
+bool kept(vec3 q){return abs(atan(q.x,q.z))>=gap;}
+vec3 ink(float u,float r){return mix(u>0.?mix(inner,up,smoothstep(gate-.12,gate+.12,r)):down,core,smoothstep(8.,60.,abs(u)));}
+void main(){
+ vec2 s=(2.*gl_FragCoord.xy-res)/min(res.x,res.y);
+ vec3 eye=vec3(0,0,EYE)*rot/zoom,dir=normalize(vec3(s,-EYE))*rot,sun=normalize(vec3(-.5,.75,.6))*rot;
+ float b=dot(eye,dir),h=b*b-dot(eye,eye)+B*B;O=vec4(0);if(h<=0.)return;h=sqrt(h);
+ float a=-b-h,ds=2.*h/110.,mist=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+ vec3 c=vec3(0),q=eye+dir*a;float left=1.;bool was=kept(q);
+ if(was){float e=pow(1.-abs(dot(q/B,dir)),3.)*.35;c+=wire*e;left-=e;}
+ for(int i=0;i<110&&left>.02;i++){float d=a+ds*(float(i)+mist);q=eye+dir*d;bool k=kept(q);
+  if(k&&!was){float lo=max(a,d-ds),hi=d;for(int j=0;j<7;j++){float m=.5*(lo+hi);if(kept(eye+dir*m))hi=m;else lo=m;}
+   vec3 f=eye+dir*hi;float r=length(f),u=val(r),z=min(1.,pow(abs(u),.5)*.9),px=2.*hi/(EYE*min(res.x,res.y))*1.2;
+   vec2 g=vec2(length(f.xz),f.y);g=abs(g-round(g));float line=1.-smoothstep(px*.4,px*1.6,min(g.x,g.y));
+   vec3 t=mix(mix(base,ink(u,r),z),wire,line*(.2+.15*z));float o=.96*smoothstep(B,B-.5,r);c+=left*o*t;left*=1.-o;}
+  was=k;if(!k)continue;
+  float r=length(q),u=val(r),o=1.-exp(-pow(abs(u),.5)*.42*ds*smoothstep(B,B-1.5,r));
+  float lit=.72+.4*dot(q/max(r,.01),sun);c+=left*o*ink(u,r)*lit;left*=1.-o;}
+ O=vec4(min(c,vec3(1)),1.-left);}`;
+const setup=()=>{if(!gl){$('tip').textContent='This browser cannot draw the 3D view (it needs WebGL 2).';return}
+ const P=gl.createProgram();for(const[k,src]of[[gl.VERTEX_SHADER,VERT],[gl.FRAGMENT_SHADER,FRAG]]){const o=gl.createShader(k);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));gl.attachShader(P,o)}
+ gl.linkProgram(P);gl.useProgram(P);for(const n of['res','rot','zoom','gap','cell','len','up','down','base','wire','core','inner','gate'])U[n]=gl.getUniformLocation(P,n);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);ready=true};
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false});cv.addEventListener('webglcontextrestored',()=>{setup();show()});
+const turn=(x,y)=>{yaw+=x;pitch=Math.max(-1.45,Math.min(1.45,pitch+y));$('tip').hidden=true;show()};
+cv.addEventListener('pointerdown',e=>cv.setPointerCapture(e.pointerId));
+cv.addEventListener('pointermove',e=>{if(e.buttons)turn(e.movementX*.008,e.movementY*.008)});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();turn(...k)}});
+$('oo').addEventListener('input',()=>show());
+// Where the gap between the two waves sits: light from the center has gone s, and the lowest point of the wave stays just behind it.
+const reach=(t,p)=>p===1?Math.log(t):(t**(1-p)-1)/(1-p);
+const gap=(f,t,p)=>{const s=reach(t,p);let m=1/0,g=0;for(let i=Math.max(0,Math.ceil((s-1.5)/(2*DR)));i<=(s+.6)/(2*DR);i++)if(f[i]<m){m=f[i];g=i}return g};
+const news=()=>{const n=at(),f=R.frames[n],g=gap(f,time,R.p);let inner=0,outer=0;for(let i=0;i<g;i++)inner=Math.max(inner,f[i]);for(let i=g;i<f.length;i++)outer=Math.max(outer,f[i]);
+ const old=R.frames[Math.max(0,n-24)].reduce((a,b)=>Math.max(a,b),0),grows=(time>3+R.p||f[g]>0)&&time>2.2&&outer>old*1.02;
+ return R.boom&&time>=stop()?'Blow-up, all over the outer shell'
+  :time<1.5?'The wave starts to spread'
+  :time<4&&inner>.04&&f[g]<0?'The inner wave comes back out of the center'
+  :grows&&f[g]>0?'The gap has closed and the outer wave is growing fast'
+  :grows&&R.boom?'The outer wave feeds on itself and grows'
+  :inner>.04?'The inner wave follows behind the outer one'
+  :time<3+R.p*1.2?'The outer wave leaves while the rest falls inward'
+  :R.p?'Expansion is thinning the wave out':'The waves spread out and weaken'};
+const skin=()=>{const a=time**R.p;$('news').textContent=news();$('grown').textContent=`Space has grown ${a.toFixed(1)}×`;if(!ready)return;
+ const box=cv.getBoundingClientRect(),d=Math.min(1.5,devicePixelRatio||1),W=Math.round(box.width*d),H=Math.round(box.height*d);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}gl.viewport(0,0,W,H);
+ const f=R.frames[at()].subarray(0,LEN),cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),rgb=n=>tone(n).split(',').map(x=>x/255);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.R32F,LEN,1,0,gl.RED,gl.FLOAT,f);
+ gl.uniform2f(U.res,W,H);gl.uniformMatrix3fv(U.rot,false,[cy,sp*sy,-cp*sy, 0,cp,sp, sy,-sp*cy,cp*cy]);
+ gl.uniform1f(U.zoom,.7/BALL*(1+.36*(1-1/a)));gl.uniform1f(U.gap,$('oo').value*Math.PI/360);gl.uniform1f(U.cell,2*DR);gl.uniform1i(U.len,LEN);gl.uniform1f(U.gate,gap(R.frames[at()],time,R.p)*2*DR);
+ for(const[n,v]of[['up','--up'],['down','--down'],['base','--flat'],['wire','--wire'],['core','--hotcore'],['inner','--inner']])gl.uniform3fv(U[n],rgb(v));
+ gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,3)};
+const trace=()=>{const[g,W,H]=fit($('trace'));if(!W)return;const L=40,Q=W-14,T=48,B=H-46,X=t=>L+(t-1)/(END-1)*(Q-L),Y=u=>B-(Math.log10(Math.max(u,.001))+3)/5.2*(B-T),note=tone('--note'),hot=tone('--hot'),cool=tone('--cool');
+ g.font='14px "Alegreya Sans",sans-serif';g.lineJoin='round';g.fillStyle=note;g.strokeStyle=tone('--rule');g.lineWidth=1;g.textAlign='right';
+ for(const[u,s]of[[.001,'.001'],[.01,'.01'],[.1,'.1'],[1,'1'],[10,'10'],[100,'100']]){g.beginPath();g.moveTo(L,Y(u));g.lineTo(Q,Y(u));g.stroke();g.fillText(s,L-6,Y(u)+5)}
+ g.textAlign='center';for(const t of[1,5,10,15,20])g.fillText(t,X(t),B+18);g.fillText('Time',(L+Q)/2,H-8);
+ const line=(r,n)=>{g.beginPath();for(let i=0;i<n;i+=2)if(r.peak[i])g.lineTo(X(1+i*STEP),Y(r.peak[i]));if(n>1)g.lineTo(X(1+(n-1)*STEP),Y(r.peak[n-1]));g.stroke()};
+ if(R.p){const r=base(R.size);g.strokeStyle=hot;g.lineWidth=2;g.setLineDash([6,5]);line(r,r.peak.length);g.setLineDash([]);
+  g.fillStyle=hot;const e=r.peak.length-1,bx=X(1+e*STEP),right=bx<(L+Q)/2;g.textAlign=r.boom&&right?'left':'right';g.fillText('no expansion',r.boom?bx+(right?7:-7):Q,r.boom?T+12:Y(r.peak[e])-10)}
+ const n=at()+1,c=R.p?cool:hot;g.strokeStyle=g.fillStyle=c;g.globalAlpha=.4;g.lineWidth=1.5;line(R,R.peak.length);g.globalAlpha=1;g.lineWidth=3.5;line(R,n);
+ g.beginPath();g.arc(X(1+(n-1)*STEP),Y(R.peak[n-1]||.001),5,0,7);g.fill()};
+const show=()=>{skin();trace();$('bang').hidden=!(R.boom&&time>=stop())};
+const tell=()=>{const k=R.peak,grows=k[k.length-1]>k[k.length-60];
+ $('fate').textContent=R.boom?`It blows up near t = ${R.boom.toFixed(1)}.`+(R.p?' This wave is too large for so little expansion. Make it smaller.':'')
+  :R.p?(grows?'No blow-up by t = 20, but it is growing again.':'No blow-up. The wave is still fading at t = 20.')
+  :'No blow-up by t = 20, but Fritz John proved that without expansion it always comes in the end.'};
+const read=()=>{due=false;const p=+$('pp').value,s=+$('aa').value;$('pv').textContent=p;$('av').textContent=s;R=p?solve(p,s):base(s);time=run?1:Math.min(4,stop());hold=0;tell();show()};
+for(const i of['pp','aa'])$(i).addEventListener('input',()=>{if(!due){due=true;requestAnimationFrame(read)}});
+const tick=now=>{const d=Math.min(.05,(now-last)/1000);last=now;if(run&&seen){const e=stop();if(time<e)time=Math.min(e,time+d*(.45+.13*time));else if((hold+=d)>2.2){time=1;hold=0}show()}requestAnimationFrame(tick)};
+const name=()=>$('run').textContent=run?'Pause':'Play';$('run').addEventListener('click',()=>{run=!run;name()});name();
+const eye=new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting});eye.observe($('skin'));
+const box=new ResizeObserver(()=>requestAnimationFrame(show));box.observe($('skin'));box.observe($('trace'));
+setup();read();requestAnimationFrame(tick);
+}
+</script></body></html>
