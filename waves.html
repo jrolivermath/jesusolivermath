@@ -3,6 +3,9 @@
 <title>Waves in an expanding universe: interactive simulation | Jesús Oliver</title>
 <meta name="description" content="Watch the same wave blow up in a still universe and survive in an expanding one. An interactive simulation by mathematician Jesús Oliver.">
 <link rel="canonical" href="https://jesusolivermath.com/waves">
+<link rel="alternate" hreflang="en" href="https://jesusolivermath.com/waves">
+<link rel="alternate" hreflang="es" href="https://jesusolivermath.com/es/waves">
+<link rel="alternate" hreflang="x-default" href="https://jesusolivermath.com/waves">
 <meta property="og:title" content="Can an expanding universe keep a wave from breaking?">
 <meta property="og:description" content="The same wave, three universes: still, expanding slowly, expanding fast. Move the slider and watch.">
 <meta property="og:url" content="https://jesusolivermath.com/waves">
@@ -31,6 +34,8 @@ a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}a:
 .lead{max-width:62ch;margin-top:18px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:4px 24px;align-items:center;padding:0 max(5vw,16px,calc((100vw - 1240px)/2));overflow-x:auto;border-bottom:1px solid var(--line)}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-size:16px;min-height:52px;display:flex;align-items:center}nav a:first-child{font-weight:750;margin-right:auto}nav a:hover{text-decoration:underline}
+/* The language button stays in view when the menu scrolls sideways on a phone */
+nav .lang{position:sticky;right:0;min-height:36px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);box-shadow:0 0 0 20px var(--bg);font-weight:700}nav .lang:hover{background:var(--ink);color:var(--bg);text-decoration:none}
 .hero{display:grid;grid-template-columns:calc(max(5vw,16px,(100vw - 1240px)/2) + min(310px,32vw)) minmax(0,1fr);min-height:min(700px,84vh);padding-bottom:24px}
 .say{padding:clamp(28px,4vw,64px) clamp(16px,2vw,32px) clamp(28px,4vw,64px) max(5vw,16px,calc((100vw - 1240px)/2));align-self:center}
 .say p{margin-top:14px;font-size:18px;line-height:1.5}
@@ -106,7 +111,7 @@ footer{background:#ecd0cd}
 .story .tell{font-size:inherit;font-weight:inherit}.story .pics figcaption{font-size:16px;font-weight:inherit}
 .feat{--fill:var(--eb);--on:#fff;background:#fff;color:var(--ink);border:1px solid var(--line)}.feat:hover{color:var(--ink)}
 </style></head><body>
-<nav aria-label="Sections"><a href="index.html">Jesús Oliver</a><a href="index.html#story">Story</a><a href="index.html#research">Research</a><a href="index.html#students">Students</a><a href="index.html#teaching">Teaching</a><a href="index.html#contact">Contact</a></nav>
+<nav aria-label="Sections"><a href="index.html">Jesús Oliver</a><a href="index.html#story">Story</a><a href="index.html#research">Research</a><a href="index.html#students">Students</a><a href="index.html#teaching">Teaching</a><a href="index.html#contact">Contact</a><a class="lang" href="es/waves.html" hreflang="es" lang="es" onclick="this.hash=location.hash">Español</a></nav>
 <main class="band page">
 <h1>Can an expanding universe keep a wave from breaking?</h1>
 <p class="lead">The same wave starts in three universes. Move the slider to choose how fast space expands.</p>

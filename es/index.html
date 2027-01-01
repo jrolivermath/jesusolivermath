@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Jesús Oliver, matemático | Ondas en universos en expansión</title>
+<meta name="description" content="Jesús Oliver, matemático en Cal State East Bay: ondas en universos en expansión, aprendizaje activo y mentoría de estudiantes.">
+<link rel="canonical" href="https://jesusolivermath.com/es/">
+<link rel="alternate" hreflang="en" href="https://jesusolivermath.com/">
+<link rel="alternate" hreflang="es" href="https://jesusolivermath.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://jesusolivermath.com/">
+<meta property="og:title" content="Jesús Oliver, matemático">
+<meta property="og:description" content="Del GED al doctorado. Ondas en universos en expansión, aprendizaje activo y mentoría de estudiantes.">
+<meta property="og:url" content="https://jesusolivermath.com/es/">
+<meta property="og:image" content="https://jesusolivermath.com/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='15' fill='%23d50032'/%3E%3Ccircle cx='15' cy='15' r='9.5' fill='%23fff'/%3E%3Ccircle cx='15' cy='15' r='5' fill='%231b54d8'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500..800&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400;1,700&family=STIX+Two+Text:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0c1029);--ink:light-dark(#11152e,#f1f2fb);--soft:light-dark(#4a4f6b,#b5bad6);--line:light-dark(#d5d8e6,#2c3358);
+--blue:light-dark(#1b3fc4,#1c3392);--link:light-dark(#1b3fc4,#9db2ff);--sun:light-dark(#ffc928,#c3e1f3);--red:light-dark(#d5311a,#8f2212);
+--c1:light-dark(#1b3fc4,#5b7cff);--c2:#ffc928;--c3:light-dark(#e2391f,#ff5a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18.5px/1.5 "Alegreya Sans","Gill Sans",Calibri,sans-serif;font-variant-numeric:lining-nums;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,.sub,.wish,.say dd{font-family:Alegreya,"Iowan Old Style",Georgia,serif;font-weight:700}
+h1,h2{line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(38px,3.8vw,50px)}h2{font-size:clamp(31px,3.4vw,43px);max-width:19em}
+h3{font-size:19px;line-height:1.25}h4{font-size:18px;line-height:1.3;font-weight:700}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--c3);outline-offset:3px}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px,calc((100vw - 1240px)/2))}
+.lead{max-width:62ch;margin-top:18px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:4px 24px;align-items:center;padding:0 max(5vw,16px,calc((100vw - 1240px)/2));overflow-x:auto;border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:16px;min-height:52px;display:flex;align-items:center}nav a:first-child{font-weight:750;margin-right:auto}nav a:hover{text-decoration:underline}
+/* The language button stays in view when the menu scrolls sideways on a phone */
+nav .lang{position:sticky;right:0;min-height:36px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);box-shadow:0 0 0 20px var(--bg);font-weight:700}nav .lang:hover{background:var(--ink);color:var(--bg);text-decoration:none}
+.hero{display:grid;grid-template-columns:calc(max(5vw,16px,(100vw - 1240px)/2) + min(310px,32vw)) minmax(0,1fr);min-height:min(700px,84vh);padding-bottom:24px}
+.say{padding:clamp(28px,4vw,64px) clamp(16px,2vw,32px) clamp(28px,4vw,64px) max(5vw,16px,calc((100vw - 1240px)/2));align-self:center}
+.say p{margin-top:14px;font-size:18px;line-height:1.5}
+.say dl{margin:28px 0 0}.say dt{font-size:16.5px;color:light-dark(#c42a15,#ff8a72);font-weight:700;margin-top:18px}.say dd{margin:2px 0 0;font-size:22px;line-height:1.2;text-wrap:balance}
+.art{position:relative;display:flex;flex-direction:column}
+canvas{display:block;width:100%;flex:1;height:0;min-height:280px;cursor:crosshair;touch-action:pan-y}
+/* The art is a circle that fills the space it has, up to a size that keeps the controls in view */
+.frame{flex:1;display:grid;place-items:center;margin:20px 24px 10px 4px}
+#wave{aspect-ratio:1;width:min(100%,clamp(300px,64vh,680px));height:auto;min-height:0}
+.after{padding:8px 16px 0;font-size:16px;line-height:1.35;display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;padding:10px 16px;font-size:15px;border-bottom:1px solid var(--line)}
+.ctl label{display:flex;align-items:center;gap:12px;flex:1 1 260px;min-height:44px}.ctl input{flex:1;accent-color:var(--c1);height:44px}
+button{font:inherit;color:var(--ink);background:none;border:1.5px solid var(--ink);min-height:44px;padding:0 18px;cursor:pointer}button:hover{background:var(--ink);color:var(--bg)}
+output{min-width:9.5em;font-variant-numeric:lining-nums tabular-nums}
+.story{background:var(--sun);color:#070a18}.tell{font-size:20px;font-weight:500}.story figcaption{font-size:17px;font-weight:500}
+.tell{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px;margin-top:28px;max-width:1120px}
+.pics{display:flex;gap:16px;margin-top:44px}figure img{display:block;width:100%;height:auto}figcaption{font-size:16px;line-height:1.3;margin-top:8px}
+.tell p+p{margin-top:16px}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);background:#0b1030;color:#eef0fb;margin-top:32px}
+.sheet{position:relative;min-height:440px}.lab canvas{cursor:default;position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.sheet output,.sheet button,.sheet strong{position:absolute;top:16px}.sheet output{left:18px}.sheet button{right:16px;color:#fff;border-color:#fff}.sheet button:hover{background:#fff;color:#0b1030}
+.sheet strong{left:18px;top:46px;color:#ff7a5c;font:700 34px/1 Alegreya,Georgia,serif}
+.side{display:grid;grid-template-rows:1.25fr 1fr;border-left:1px solid #2c3565}.side figure{position:relative;padding:12px 16px}.side figure+figure{border-top:1px solid #2c3565}.side figcaption{position:relative;margin:0;z-index:1}
+.stops{display:block;width:calc(66.667% + 28px);margin:22px auto 0;height:44px;appearance:none;background:linear-gradient(var(--ink),var(--ink)) center/calc(100% - 28px) 3px no-repeat;cursor:pointer}
+.stops::-webkit-slider-thumb{appearance:none;width:28px;height:28px;border-radius:50%;background:var(--c3);border:0}.stops::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--c3);border:0}
+.cases{display:grid;grid-template:auto auto/repeat(3,minmax(0,1fr));grid-auto-flow:column;gap:0 32px;margin-bottom:18px}.cases button{border:0;padding:0;font-weight:700;font-size:20px}.cases button:hover{background:none;color:var(--ink);text-decoration:underline}
+.cases p{font-size:17px;line-height:1.4;color:var(--soft)}.cases .on{color:var(--ink)}.cases button.on{color:light-dark(#c42a15,#ff8a72)}
+.trio svg{width:100%;height:auto;display:block;background:light-dark(#f1f3fb,#151b3d)}.trio h3{margin:14px 0 4px}.trio p{font-size:16px;color:var(--soft)}
+.eq{font-family:"STIX Two Text",Georgia,serif;font-style:italic;white-space:nowrap}
+.big{font-size:clamp(20px,2.6vw,27px);margin:10px 0 16px}mark{background:#ffc928;color:#11152e;padding:4px 6px}
+.go{margin-top:14px;font-size:18.5px;font-weight:700}
+.feat{--fill:#ff6a4a;--on:#0b1030;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;margin-top:34px;background:#0b1030;color:#eef0fb;border:1px solid #2c3565;text-decoration:none}.feat img{display:block;width:100%;height:auto}.feat>span{padding:26px 40px 26px 20px}.feat b{display:block;font:700 clamp(30px,3.4vw,44px)/1.05 Alegreya,Georgia,serif}.feat span span{display:block;margin-top:12px;max-width:34em}.feat i{display:inline-block;margin-top:20px;padding:11px 22px;background:var(--fill);color:var(--on);font-style:normal;font-weight:700}.feat:hover{color:#eef0fb}.feat:hover i{text-decoration:underline}@media(max-width:680px){.feat{grid-template-columns:minmax(0,1fr)}.feat>span{padding:4px 20px 26px}}
+.sub{font-size:30px;margin:56px 0 8px}
+.pap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.pap li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}.pap h4{font-size:17px}.pap .src{font-size:15.5px;margin-top:2px}
+.pap p{margin-top:3px}.src{color:var(--soft);font-size:16.5px}
+.kids{background:var(--blue);color:#fff}.kids a{color:#fff}
+.kids ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 36px;margin-top:26px}.kids h2{font-size:clamp(30px,3.2vw,40px)}.kids h3{font-size:18px}.kids .wish{font-size:23px}.kids{padding-block:clamp(36px,4vw,56px)}
+.kids ul p{font-size:16px;line-height:1.4;margin-top:1px}.now{color:#ffd65c;font-weight:700}
+.wish{margin-top:36px!important;color:#ffd65c;font-size:20px}.kids .adv{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px;gap:10px 48px;font-size:clamp(17px,1.7vw,20px);line-height:1.3;font-weight:700}
+.drop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin:36px 0 10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px;font-size:16px}
+.bar{height:38px;white-space:nowrap;min-width:max-content;padding-right:10px;display:flex;align-items:center;padding-left:12px;font-weight:700;color:#fff;background:light-dark(#1b3fc4,#3553cf)}.bar.b{background:#ffc928;color:#11152e}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px}
+.two li{padding:14px 0;border-top:1px solid var(--line)}.two .talk li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:12px}.talk span+span{grid-column:2;color:var(--soft);font-size:15.5px}
+.two li p{color:var(--soft);font-size:15.5px}
+.strip{height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='44'%3E%3Ccircle cx='12' cy='22' r='3.7' fill='%23d50032'/%3E%3Ccircle cx='36' cy='22' r='5.9' fill='%23d50032'/%3E%3Ccircle cx='60' cy='22' r='7.8' fill='%23d50032'/%3E%3Ccircle cx='84' cy='22' r='9.2' fill='%23d50032'/%3E%3Ccircle cx='108' cy='22' r='9.9' fill='%23d50032'/%3E%3Ccircle cx='132' cy='22' r='9.9' fill='%23d50032'/%3E%3Ccircle cx='156' cy='22' r='9.2' fill='%23d50032'/%3E%3Ccircle cx='180' cy='22' r='7.8' fill='%23d50032'/%3E%3Ccircle cx='204' cy='22' r='5.9' fill='%23d50032'/%3E%3Ccircle cx='228' cy='22' r='3.7' fill='%23d50032'/%3E%3Ccircle cx='252' cy='22' r='3.7' fill='%231b54d8'/%3E%3Ccircle cx='276' cy='22' r='5.9' fill='%231b54d8'/%3E%3Ccircle cx='300' cy='22' r='7.8' fill='%231b54d8'/%3E%3Ccircle cx='324' cy='22' r='9.2' fill='%231b54d8'/%3E%3Ccircle cx='348' cy='22' r='9.9' fill='%231b54d8'/%3E%3Ccircle cx='372' cy='22' r='9.9' fill='%231b54d8'/%3E%3Ccircle cx='396' cy='22' r='9.2' fill='%231b54d8'/%3E%3Ccircle cx='420' cy='22' r='7.8' fill='%231b54d8'/%3E%3Ccircle cx='444' cy='22' r='5.9' fill='%231b54d8'/%3E%3Ccircle cx='468' cy='22' r='3.7' fill='%231b54d8'/%3E%3C/svg%3E") center/auto repeat-x}
+footer{background:var(--red);color:#fff}footer a{color:#fff}
+.mail{display:inline-block;font-size:clamp(20px,3vw,30px);font-weight:700;margin-top:24px;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:28px}.links a{min-height:44px;display:flex;align-items:center}
+@media(max-width:960px){.kids ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.frame{margin:0 max(5vw,16px) 6px}.pap{grid-template-columns:minmax(0,1fr)}.pics{flex-wrap:wrap}.pics figure:first-child{flex:1 1 100%!important}.hero,.tell,.drop,.two{grid-template-columns:minmax(0,1fr)}.say{padding-inline:max(5vw,16px)}canvas{flex:none;height:48vh}.lab{grid-template-columns:minmax(0,1fr)}.sheet{min-height:340px}.side{border-left:0;border-top:1px solid #2c3565;grid-template:300px/repeat(2,minmax(0,1fr))}.side figure{padding:10px}.side figure+figure{border-top:0;border-left:1px solid #2c3565}.side figcaption{font-size:14px}.cases{gap:0 10px}.cases button{grid-row:1;font-size:17px;line-height:1.15}.cases p{grid-row:2;grid-column:1/-1;display:none}.cases p.on{display:block}}
+@media(max-width:560px){.kids ul,.kids .adv{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* White version: black type on a light gray, one small accent in East Bay red. The animations sit on white panels so their grays stay clear. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ebebeb;--ink:#0a0a0a;--soft:#4d4d4d;--line:#c4c4c4;--link:#0a0a0a;--eb:#d50032;--blue:var(--bg);--sun:var(--bg);--red:var(--bg);--c1:#0a0a0a;--c3:var(--eb)}
+.band{padding-block:clamp(40px,5vw,68px)}.story,.kids,main>#research,main>#teaching{border-top:1px solid var(--line)}
+.kids,.kids a,footer,footer a{color:var(--ink)}.kids .now{color:var(--soft);font-weight:500;font-style:italic}.kids .wish{color:var(--ink)}
+.say dt,.cases button.on{color:var(--eb)}a:hover{color:var(--eb)}
+.lab{background:#fff;color:var(--ink);border:1px solid var(--line)}.side,.side figure+figure{border-color:var(--line)!important}
+.sheet button{color:var(--ink);border-color:var(--ink)}.sheet button:hover{background:var(--ink);color:#fff}.sheet strong{color:var(--eb)}
+mark{background:none;color:var(--eb);padding:0}.bar{background:var(--eb);color:#fff}.bar.b{background:#c9c9c9;color:#0a0a0a}
+.duel{--up:213,0,50;--down:56,56,56;--flat:246,246,246;--wire:40,40,40;--hot:#d50032;--cool:#0a0a0a;--note:#4d4d4d;--rule:#dcdcdc;--hotcore:90,0,20;--inner:27,84,216}
+.story,.kids{color:#0a0a0a;background:#ecd0cd;border-top:0!important}.kids .now{color:#3d3d3d}main>#teaching{border-top:0}
+footer{background:#ecd0cd}
+/* Red accents on the gray sections: the art's slider and the years */
+.ctl input{accent-color:var(--eb)}.yr,.talk li>:first-child{color:var(--eb)}
+/* The story reads better lighter and smaller here than on the colorful page */
+.story .tell{font-size:inherit;font-weight:inherit}.story .pics figcaption{font-size:16px;font-weight:inherit}
+.feat{--fill:var(--eb);--on:#fff;background:#fff;color:var(--ink);border:1px solid var(--line)}.feat:hover{color:var(--ink)}
+</style></head><body>
+<nav aria-label="Secciones"><a href="#top">Jesús Oliver</a><a href="#story">Historia</a><a href="#research">Investigación</a><a href="#students">Estudiantes</a><a href="#teaching">Enseñanza</a><a href="#contact">Contacto</a><a class="lang" href="../" hreflang="en" lang="en" onclick="this.hash=location.hash">English</a></nav>
+<main id="top">
+<section class="hero">
+<div class="say"><h1>Jesús Oliver</h1>
+<p>Matemático y educador en Cal State East Bay</p>
+<dl><dt>Mi pregunta de investigación</dt><dd>¿Qué le pasa a una onda cuando el espacio que la rodea se expande?</dd></dl></div>
+<div class="art"><div class="frame"><canvas id="wave" role="img" aria-label="Cientos de puntos colocados como las semillas de un girasol. Una onda pasa por ellos y los hace crecer y volverse rojos, dorados o azules. Haz clic para agregar más ondas."></canvas></div>
+<div class="ctl"><label for="rate">Expansión <input id="rate" type="range" min="0" max="200" step="5" value="60"></label><output id="grow" for="rate">El espacio ha crecido 1.0×</output><button id="play" type="button">Pausar</button></div>
+<p class="after"><b>¡Anímate! Haz clic en la imagen para crear más ondas.</b><span>Dibujado en vivo a partir de una ecuación de ondas</span></p></div>
+</section>
+
+
+<section class="band story" id="story"><h2>Del GED al doctorado</h2>
+<div class="tell"><div><p>Crecí en Caracas, Venezuela, hijo de padre mexicano. Después mi familia se mudó a México y luego a Estados Unidos: un país nuevo y un idioma nuevo. Dejé la escuela secundaria y, en su lugar, obtuve el GED, el certificado que equivale al bachillerato.</p>
+<p>Era un punto de partida, aunque no viera todo el camino. En Riverside Community College, las matemáticas se convirtieron en lo que yo quería hacer, gracias a la enseñanza y la mentoría de varios profesores de matemáticas extraordinarios.</p></div>
+<div><p>De ahí gané una beca completa para UCLA, me gradué con los más altos honores y seguí con el doctorado en UC San Diego. Fui de la primera generación de mi familia en ir a la universidad, así que aprendía las reglas no escritas al mismo tiempo que aprendía matemáticas.</p>
+<p>Hoy investigo ecuaciones en derivadas parciales y les enseño a quienes vienen después.</p></div></div>
+<div class="pics">
+<figure style="flex:1.268"><img src="../preschool.jpg" width="700" height="552" alt="Retrato escolar en el que Jesús aparece dos veces de niño, con camisa roja y overol de mezclilla: apoyado en una pila de libros y sosteniendo un globo terráqueo"><figcaption>Yo, por partida doble, en preescolar. Escuela Básica Mariano Talavera, 1983–84</figcaption></figure>
+<figure style="flex:.639"><img src="../blackboard.jpg" width="484" height="758" alt="Jesús, joven, con saco y corbata, gesticulando frente a un pizarrón"><figcaption>Mi primer año de universidad, donde las matemáticas me encontraron</figcaption></figure>
+<figure style="flex:.75"><img src="../portrait.jpg" width="760" height="1013" alt="Jesús hoy, sonriente, con camisa azul de cuadros"><figcaption>Ahora, en Cal State East Bay</figcaption></figure></div>
+</section>
+
+<section class="band" id="research"><h2>¿Puede un universo en expansión evitar que una onda se rompa?</h2>
+<p class="lead">En el espacio-tiempo plano, Fritz John encontró una sorpresa: hasta una perturbación pequeña y suave puede hacer que la solución de <span class="eq">□φ = (∂<sub>t</sub>φ)²</span> explote. Que sea pequeña no quiere decir que esté a salvo. Mis colaboradores y yo nos preguntamos si eso cambia cuando el espacio se expande como <span class="eq">t<sup>p</sup></span>.</p>
+<!--lab--><div class="lab">
+<div class="sheet"><canvas id="sheet" role="img" aria-label="Una onda que se propaga sobre una lámina de espacio salpicada de galaxias. La lámina se estira cuando el espacio se expande."></canvas><output id="size"></output><strong id="boom" hidden>Explosión</strong><button id="go" type="button">Pausar</button></div>
+<div class="side"><figure><figcaption>Cono de luz: ¿a qué galaxias puede llegar la luz que sale del centro?</figcaption><canvas id="cone" role="img" aria-label="El tiempo avanza hacia arriba. Sin expansión, el cono de luz tiene lados rectos. Con expansión débil, los lados se curvan hacia adentro pero siguen abriéndose. Con expansión rápida, se estabilizan a una distancia fija."></canvas></figure>
+<figure><figcaption>Valor máximo de |<span class="eq">∂<sub>t</sub>φ</span>| a lo largo del tiempo</figcaption><canvas id="peak" role="img" aria-label="Sin expansión, la onda se debilita y luego se dispara. Con expansión débil o rápida, sigue disminuyendo."></canvas></figure></div>
+</div>
+<input id="case" class="stops" type="range" min="0" max="2" step="1" value="0" aria-label="Expansión: ninguna, débil o rápida">
+<div class="cases">
+<button type="button" id="k0">Sin expansión</button><p><span class="eq">p</span> = 0. Al principio la onda se dispersa y se debilita. Luego gana su interacción consigo misma, y la onda explota.</p>
+<button type="button" id="k1">Expansión débil</button><p><span class="eq">p</span> = 1/2. El caso delicado. El cono se curva, pero al final la luz llega a todas las galaxias. Para 0 &lt; <span class="eq">p</span> ≤ 1, las soluciones pequeñas existen para todo tiempo. <a href="fritz-john.html">Nuestro resultado de 2026</a></p>
+<button type="button" id="k2">Expansión rápida</button><p><span class="eq">p</span> = 2. La luz solo llega a las galaxias más cercanas. Para <span class="eq">p</span> &gt; 1, las soluciones pequeñas existen para todo tiempo en una amplia clase de ecuaciones. <a href="https://doi.org/10.1007/s00023-023-01319-9">Nuestro artículo de 2023</a></p></div>
+<p class="src">Tu navegador resuelve la ecuación a partir de la misma onda inicial en los tres casos. El círculo punteado es la luz enviada desde el centro. La onda empieza siendo más ancha que un punto, así que su frente va un poco adelante. Los teoremas tratan de ondas pequeñas. Esta es más grande, para que la explosión llegue pronto y se pueda ver. “Explosión” quiere decir que una cantidad matemática deja de estar acotada en tiempo finito. No es una explosión literal.</p><!--/lab-->
+<p class="go"><a href="waves.html">Abre esta animación en su propia página</a></p>
+<a class="feat" href="fritz-john.html#ball"><img src="../ball-white.jpg" width="900" height="760" alt="Una bola transparente de espacio, abierta para mostrar una onda que se propaga en su interior en forma de capas esféricas"><span><b>Mira la onda en 3D</b><span>Gira la bola, ábrela y descubre cuánta expansión hace falta para detener la explosión. El teorema que lo explica está en la misma página.</span><i>Abrir la onda en 3D</i></span></a>
+<div class="two why"><div><h3 class="sub">Por qué ayuda la expansión</h3>
+<p class="big eq">−∂<sub>t</sub>²φ − <mark>(3p/t) ∂<sub>t</sub>φ</mark> + t<sup>−2p</sup> Δφ = 0</p>
+<p>El término resaltado viene de la expansión del espacio. Actúa como una fricción: le quita energía a la onda. Cuando la expansión es débil, la demostración tiene que combinar esa fricción con la dispersión de la propia onda. Puedes ver la dispersión en esta <a href="https://visualpde.com/sim?mini=6iNf0n1C">demostración interactiva de ondas (en inglés)</a>.</p></div>
+<div><h3 class="sub">Preguntas abiertas</h3><ul><li>¿Qué otras ecuaciones no lineales se vuelven globalmente estables en un universo en expansión?</li><li>¿Qué cambia con las ondas cuasilineales, en las que la onda modifica su propia geometría?</li><li>¿Qué pueden decirnos estos resultados sobre los modelos de la física?</li></ul></div></div>
+<h3 class="sub">Artículos sobre ondas y relatividad</h3><ol class="pap"><li><b class="yr">2026</b><div><h4><a href="https://arxiv.org/abs/2603.02307">Global existence for a Fritz John equation in expanding FLRW spacetimes</a></h4><p class="src">con João L. Costa y Flavio Rossetti. <i>Prepublicación</i></p><p><a href="fritz-john.html">Míralo en 3D, con el teorema y las diapositivas</a></p></div></li>
+<li><b class="yr">2024</b><div><h4><a href="https://doi.org/10.1016/j.na.2024.113582">A sufficient condition for blowup of the nonlinear Klein–Gordon equation with positive initial energy in FLRW spacetimes</a></h4><p class="src">con J. McCollum y Gregory Mwamba. <i>Nonlinear Analysis 246, 113582</i></p></div></li>
+<li><b class="yr">2023</b><div><h4><a href="https://doi.org/10.1007/s00023-023-01319-9">Semilinear wave equations on accelerated expanding FLRW spacetimes</a></h4><p class="src">con João L. Costa y Anne T. Franzen. <i>Annales Henri Poincaré 24(9), 3185–3207</i></p></div></li>
+<li><b class="yr">2023</b><div><h4><a href="https://doi.org/10.1007/s00028-023-00925-8">Boundedness of the conformal hyperboloidal energy for a wave–Klein–Gordon model</a></h4><p class="src">con Philippe G. LeFloch y Yoshio Tsutsumi. <i>Journal of Evolution Equations 23, 75</i></p></div></li>
+<li><b class="yr">2020</b><div><h4><a href="https://doi.org/10.2140/apde.2020.13.29">A vector field method for radiating black hole spacetimes</a></h4><p class="src">con Jacob Sterbenz. <i>Analysis &amp; PDE 13(1), 29–92</i></p></div></li>
+<li><b class="yr">2016</b><div><h4><a href="https://doi.org/10.1142/S021989161650020X">A vector field method for non-trapping, radiating spacetimes</a></h4><p class="src"><i>Journal of Hyperbolic Differential Equations 13(4), 735–790</i></p></div></li></ol>
+<h3 class="sub">En curso</h3><ol class="pap">
+<li><b class="yr">2026</b><div><h4>Quasilinear wave equations with small data on expanding FLRW spacetimes</h4><p class="src">Con Shane McCalib, Alex Gibson y John Cavanaugh</p></div></li>
+<li><b class="yr">2026</b><div><h4>Finite time blow-up in a damped Klein–Gordon equation</h4><p class="src">Con Phoebe Cheung, Cristian Ramirez y Alex Gibson</p></div></li></ol></section>
+
+<section class="band kids" id="students"><h2>Seis de mis siete estudiantes de investigación ya graduados entraron a programas de doctorado</h2>
+<p class="lead">Trabajo con estudiantes de licenciatura y maestría en problemas abiertos, y para mí quiénes son y de dónde vienen son fortalezas. Estos son los estudiantes cuya investigación he dirigido desde 2022.</p>
+<ul><li><h3>Gregory Mwamba</h3><p class="now">Doctorado, UC Merced</p><p>Coautor de nuestro artículo de 2024 en Nonlinear Analysis</p></li>
+<li><h3>Phoebe Cheung</h3><p class="now">Doctorado, UC Riverside</p><p>Explosión en una ecuación de Klein–Gordon amortiguada; presentado en MathFest 2026</p></li>
+<li><h3>Russell Marasigan</h3><p class="now">Doctorado, UC Davis</p><p>Estudio numérico del decaimiento de ondas. Primer lugar en Ciencias Físicas y Matemáticas, CSU Student Research Competition 2025</p></li>
+<li><h3>Shane McCalib</h3><p class="now">Doctorado, UC Davis</p><p>Ondas con coeficientes perturbados en espacio-tiempos en expansión</p></li>
+<li><h3>Alex Gibson</h3><p class="now">Doctorado, Oregon State University</p><p>Espacio-tiempos en expansión y la ecuación de Klein–Gordon amortiguada</p></li>
+<li><h3>Vladimir Lopez</h3><p class="now">Doctorado, UC Riverside</p></li>
+<li><h3>Cristian Ramirez</h3><p>Explosión en una ecuación de Klein–Gordon amortiguada</p></li>
+<li><h3>John Cavanaugh</h3><p>Ondas cuasilineales en espacio-tiempos en expansión</p></li>
+<li><h3>Matthew Hanna</h3></li></ul>
+<h3 class="wish">Lo que me habría gustado saber</h3><ul class="adv"><li>No necesitas ver todo el camino antes de tomar el siguiente curso.</li><li>Pedir ayuda es parte de aprender matemáticas.</li><li>La investigación empieza antes de que sepas cómo resolver el problema.</li><li>Tu camino hacia la ciencia no tiene que ser convencional.</li></ul></section>
+
+<section class="band" id="teaching"><h2>Cambiar la forma en que todo un departamento enseña cálculo</h2>
+<p class="lead">Con Julia Olkin ayudé a crear una comunidad de práctica: docentes que se reúnen, comparten lo que funciona y llevan juntos el aprendizaje activo a sus aulas. La meta es cerrar las brechas de oportunidad en los cursos que deciden quién puede seguir en las carreras de ciencias, tecnología, ingeniería y matemáticas.</p>
+<div class="drop"><div><h3>Precálculo: estudiantes que reprueban o dejan el curso</h3><div class="row"><span>Antes</span><div class="bar" style="width:84%">cerca del 42 %</div></div><div class="row"><span>Después</span><div class="bar b" style="width:36%">menos del 20 %</div></div></div>
+<div><h3>Cálculo: estudiantes que reprueban o dejan el curso</h3><div class="row"><span>Antes</span><div class="bar" style="width:72%">cerca del 36 %</div></div><div class="row"><span>Después</span><div class="bar b" style="width:36%">menos del 20 %</div></div></div></div>
+<p class="src">Es el resultado de varios años de esfuerzo de todo el departamento, que además casi eliminó la brecha para los estudiantes de grupos subrepresentados. Según el informe de <a href="https://par.nsf.gov//servlets/purl/10600633">Laursen y Rasmussen</a>.</p>
+<h3 class="sub">Artículos sobre educación matemática</h3><ol class="pap"><li><b class="yr">2025</b><div><h4><a href="https://doi.org/10.1080/10511970.2024.2354811">Leveraging a community of practice model to accelerate change</a></h4><p class="src">con Julia Olkin y Simone Sisneros-Thiry. <i>PRIMUS 35(4–5), 460–478</i></p></div></li>
+<li><b class="yr">2024</b><div><h4><a href="https://doi.org/10.1080/0020739X.2022.2044530">Assessing the impact of visualization media on engagement in an active learning environment</a></h4><p class="src">con A. Stanciulescu y Fadi Castronovo. <i>International Journal of Mathematical Education in Science and Technology 55(5), 1150–1170</i></p></div></li>
+<li><b class="yr">2023</b><div><h4><a href="https://maa.org/wp-content/uploads/2025/01/NTE96.pdf">A multi-pronged approach for closing opportunity gaps in calculus</a></h4><p class="src">con Julia Olkin y A. Stanciulescu. <i>Justice Through the Lens of Calculus, MAA Notes 96, 317–326</i></p></div></li>
+<li><b class="yr">2021</b><div><h4><a href="https://doi.org/10.1080/10511970.2020.1746452">A community of practice model for infusing active learning in the classroom</a></h4><p class="src">con Julia Olkin. <i>PRIMUS 31(3–5), 252–268</i></p></div></li></ol>
+<div class="two"><div><h3 class="sub">Premios y becas de investigación</h3><ul>
+<li><h4>Spitzer Distinguished Science Faculty Award</h4><p>CSUEB College of Science, 2023</p></li>
+<li><h4>Haimo Award for Distinguished Teaching</h4><p>MAA Golden Section, 2022</p></li>
+<li><h4>Nuclear Physics CACTUS</h4><p>Proyecto RENEW del Departamento de Energía de EE. UU. para formar a estudiantes de licenciatura; investigador principal en CSUEB, 2025–2026</p></li>
+<li><h4>AMS-Simons Research Enhancement Grant</h4><p>2023–2026</p></li>
+<li><h4>SEMINAL Phase 2</h4><p>National Science Foundation (EE. UU.), 2018–2022</p></li></ul></div>
+<div><h3 class="sub">Conferencias seleccionadas</h3><ul class="talk"><li><b>2026</b><span>Analysis and PDE Seminar</span><span>UC Berkeley</span></li>
+<li><b>2026</b><span>AIM UP! REU, conferencia invitada</span><span>University of Wisconsin–Milwaukee</span></li>
+<li><b>2025</b><span>Physics and Astronomy Colloquium</span><span>CSU Sacramento</span></li>
+<li><b>2024</b><span>Mathematical Relativity Seminar</span><span>Instituto Superior Técnico, Lisboa</span></li>
+<li><b>2024</b><span>MSRI-UP, conferencia invitada</span><span>Berkeley</span></li>
+<li><b>2022</b><span>Critical Issues in Mathematics Education</span><span>Berkeley, con Julia Olkin</span></li>
+<li><b>2016</b><span>Global Nonlinear Stability of Einstein Spacetimes</span><span>Oberwolfach, Alemania</span></li></ul></div></div></section>
+</main>
+<div class="strip" aria-hidden="true"></div>
+<footer class="band" id="contact"><h2>Estudiantes, colaboradores, docentes: escríbanme</h2>
+<a class="mail" href="mailto:jesus.oliver@csueastbay.edu">jesus.oliver@csueastbay.edu</a>
+<p style="margin-top:12px">Oficina: SF 566<br>Departamento de Matemáticas, Cal State East Bay, Hayward, California</p>
+<div class="links"><a href="https://www.csueastbay.edu/directory/profiles/vitae/math/cv_20261.pdf">CV completo (en inglés)</a><a href="https://www.csueastbay.edu/directory/profiles/math/oliverjesus.html">Perfil en la universidad</a><a href="https://www.lathisms.org/calendar-2022s/jesus-oliver">Perfil en LATHISMS</a><a href="https://orcid.org/0000-0003-3719-2344">ORCID</a><a href="https://www.mathgenealogy.org/id.php?id=176311">Mathematics Genealogy</a></div></footer>
+<script>
+{
+// Wave equation on an expanding plane with scale factor t^p, starting at t = 1. Finite differences; light crosses T0 cells per unit of t at the start.
+const cv=document.getElementById('wave'),g=cv.getContext('2d'),rate=document.getElementById('rate'),grow=document.getElementById('grow'),play=document.getElementById('play');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,W=120,DT=.5,T0=40;
+let H=80,u,v,t=1,run=!still,seen=true,idle=0,w=0,h=0;
+
+const drop=(cx,cy,a=1.5)=>{t=1;idle=0;for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)u[y*W+x]+=a*Math.exp(-((x-cx)**2+(y-cy)**2)/40)};
+const step=()=>{const p=rate.value/100,c=t**(-2*p)*DT,d=1-2*p/(t*T0)*DT;
+ for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x,e=Math.min(x,y,W-1-x,H-1-y);
+  v[i]=(v[i]*d+c*(u[i-1]+u[i+1]+u[i-W]+u[i+W]-4*u[i]))*(e<8?.9+.0125*e:1)}
+ for(let i=0;i<u.length;i++)u[i]+=DT*v[i];t+=DT/T0};
+const at=(px,py)=>{const x=Math.min(W-1.01,Math.max(0,px/w*(W-1))),y=Math.min(H-1.01,Math.max(0,py/h*(H-1))),a=x|0,b=y|0,i=b*W+a,f=x-a,s=y-b;
+ return(u[i]*(1-f)+u[i+1]*f)*(1-s)+(u[i+W]*(1-f)+u[i+W+1]*f)*s};
+// Dots placed like the seeds of a sunflower. Each one grows and takes color as the wave lifts it (red, then gold) or lowers it (blue).
+const RED=[213,0,50],BLUE=[27,84,216],GOLD=[245,180,30],mix=(a,b,z)=>`rgb(${a.map((q,i)=>Math.round(q+(b[i]-q)*z))})`;
+const draw=()=>{const R=w/2,n=w<420?560:900,gap=R*1.772/Math.sqrt(n),rest=getComputedStyle(cv).color.match(/[\d.]+/g).slice(0,3).map(Number);g.clearRect(0,0,w,h);
+ for(let i=0;i<n;i++){const r=R*.97*Math.sqrt((i+.5)/n),a=i*2.399963,x=R+r*Math.cos(a),y=h/2+r*Math.sin(a),k=Math.tanh(at(x,y)*4.2),z=Math.abs(k);
+  g.fillStyle=k<0?mix(rest,BLUE,Math.min(1,z*2.2)):z<.35?mix(rest,RED,z/.35):mix(RED,GOLD,(z-.35)/.65);g.beginPath();g.arc(x,y,gap*(.2+.36*Math.sqrt(z)),0,7);g.fill()}
+ grow.textContent=`El espacio ha crecido ${(t**(rate.value/100)).toFixed(1)}×`};
+const size=()=>{const r=cv.getBoundingClientRect(),p=Math.min(2,devicePixelRatio||1);if(!r.width||!r.height)return;w=r.width;h=r.height;cv.width=w*p;cv.height=h*p;g.setTransform(p,0,0,p,0,0);
+ const n=Math.max(40,Math.min(200,Math.round(W*h/w)));if(!u||n!==H){H=n;u=new Float32Array(W*H);v=new Float32Array(W*H);drop(W*.42,H*.45);for(let i=0;i<70;i++)step()}draw()};
+const label=()=>play.textContent=run?'Pausar':'Reproducir';
+const loop=()=>{if(run&&seen&&u){step();if(++idle>540){u.fill(0);v.fill(0);drop(W*(.25+.5*Math.random()),H*(.25+.5*Math.random()))}draw()}requestAnimationFrame(loop)};
+cv.addEventListener('click',ev=>{if(!u)return;const r=cv.getBoundingClientRect();drop((ev.clientX-r.left)/w*W,(ev.clientY-r.top)/h*H);if(!run){for(let i=0;i<50;i++)step();draw()}});
+play.addEventListener('click',()=>{run=!run;label()});
+rate.addEventListener('input',()=>{if(!u)return;u.fill(0);v.fill(0);drop(W*.42,H*.45);for(let i=0;i<(run?12:70);i++)step();draw()});
+const ro=new ResizeObserver(size);ro.observe(cv);
+const io=new IntersectionObserver(x=>{seen=x[0].isIntersecting});io.observe(cv);
+
+
+label();size();requestAnimationFrame(loop);
+}
+</script><script>
+{
+// Fritz John's equation, box(phi) = (d_t phi)^2, on ds^2 = -dt^2 + t^(2p) dx^2 in three space dimensions, radially symmetric, from t = 1.
+// With w = -r*phi and v = w_t:  v_t = t^(-2p) w_rr - (3p/t) v + v^2/r.  Runge-Kutta in time, centered differences in r.
+const $=i=>document.getElementById(i),PS=[0,.5,2],HUES=['#d50032','#0a0a0a','#8c8c8c'],DR=.04,DT=.012,END=7,N=Math.round(9/DR),AMP=6;
+const solve=p=>{let w=new Float64Array(N),v=new Float64Array(N),t=1;const frames=[],peak=[];for(let i=0;i<N;i++)w[i]=i*DR*AMP*Math.exp(-((i*DR)**2));
+ const acc=(t,w,v)=>{const a=new Float64Array(N),c=t**(-2*p)/DR/DR,d=3*p/t;for(let i=1;i<N-1;i++)a[i]=c*(w[i+1]-2*w[i]+w[i-1])-d*v[i]+v[i]*v[i]/(i*DR);return a};
+ const add=(x,y,h)=>x.map((q,i)=>q+h*y[i]);
+ while(t<END){const f=new Float32Array(N);let m=0;for(let i=1;i<N;i++){f[i]=v[i]/(i*DR);m=Math.max(m,Math.abs(f[i]))}f[0]=f[1];
+  if(!(m<150)){frames.boom=true;break}frames.push(f);peak.push(m);
+  const a1=acc(t,w,v),v2=add(v,a1,DT/2),a2=acc(t+DT/2,add(w,v,DT/2),v2),v3=add(v,a2,DT/2),a3=acc(t+DT/2,add(w,v2,DT/2),v3),v4=add(v,a3,DT),a4=acc(t+DT,add(w,v3,DT),v4);
+  for(let i=0;i<N;i++){w[i]+=DT/6*(v[i]+2*v2[i]+2*v3[i]+v4[i]);v[i]+=DT/6*(a1[i]+2*a2[i]+2*a3[i]+a4[i])}t+=DT}
+ return{frames,peak,p}};
+const RUNS=PS.map(solve),light=(p,t)=>p===1?Math.log(t):(t**(1-p)-1)/(1-p);
+const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,time=slow?3.4:1,hold=0,run=!slow,seen=false,last=0;
+const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,r.width,r.height);return[g,r.width,r.height]};
+const GAL=[[1.2,.9],[-1.6,1.4],[.6,-2.1],[-2.6,-.8],[3,-1],[2.2,2.8],[-.9,3.4],[-3.6,2.4],[-3.2,-3.1],[1.5,-4],[4.6,1.6],[4.2,-3.6],[-5,.3],[-1.2,-5],[.4,5.2],[-4.8,4.6],[5.2,4.8]];
+const drawSheet=(R,f)=>{const[g,w,h]=fit($('sheet'));if(!w)return;const a=time**R.p,s=1+1.2*(1-1/a),K=w*.031*s,cy=h*.6,C=Math.cos(.5),S=Math.sin(.5),M=52,q=12/M;
+ const val=r=>{const x=r/DR,i=x|0;return i>=N-1?0:f[i]+(f[i+1]-f[i])*(x-i)},put=(x,y,v)=>[w/2+K*(x*C-y*S),cy+K*.42*(x*S+y*C)-Math.sign(v)*h*.075*Math.abs(v)**.6];
+ const P=[];for(let j=0;j<=M;j++)for(let i=0;i<=M;i++){const x=i*q-6,y=j*q-6,v=val(Math.hypot(x,y));P.push([...put(x,y,v),v])}
+ g.lineWidth=.8;g.lineJoin='round';
+ for(let j=0;j<M;j++)for(let i=0;i<M;i++){const A=P[j*(M+1)+i],B=P[j*(M+1)+i+1],D=P[(j+1)*(M+1)+i+1],E=P[(j+1)*(M+1)+i],v=(A[2]+B[2]+D[2]+E[2])/4,z=Math.min(1,Math.abs(v)**.55*.8);
+  const c=v>0?[246-33*z,246-246*z,246-196*z]:[246-190*z,246-190*z,246-190*z];g.fillStyle=`rgb(${c.map(Math.round)})`;g.strokeStyle=`rgba(40,40,40,${.22+.3*z})`;
+  g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.lineTo(D[0],D[1]);g.lineTo(E[0],E[1]);g.closePath();g.fill();g.stroke()}
+ const L=light(R.p,time);g.strokeStyle='#0a0a0a';g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();for(let i=0;i<=72;i++){const x=L*Math.cos(i*Math.PI/36),y=L*Math.sin(i*Math.PI/36);g.lineTo(...put(x,y,val(L)))}g.stroke();g.setLineDash([]);
+ for(const[x,y]of GAL){const r=Math.hypot(x,y),[X,Y]=put(x,y,val(r)),lit=r<L;g.fillStyle=lit?'#0a0a0a':'#a3a3a3';g.beginPath();g.ellipse(X,Y-3,lit?6:5,lit?3.4:2.8,-.4,0,7);g.fill()}
+ $('size').textContent=`El espacio ha crecido ${a.toFixed(1)}×`};
+const drawCone=R=>{const[g,w,h]=fit($('cone'));if(!w)return;const top=64,bot=h-26,X=x=>w/2+x*(w/2-14)/6.2,Y=t=>bot-(t-1)/(END-1)*(bot-top),L=light(R.p,time);
+ for(let i=-8;i<=8;i++){if(!i)continue;const x=i*.75,lit=Math.abs(x)<L;g.strokeStyle='#c8c8c8';g.lineWidth=1;g.setLineDash([2,4]);g.beginPath();g.moveTo(X(x),bot);g.lineTo(X(x),top);g.stroke();g.setLineDash([]);g.fillStyle=lit?'#0a0a0a':'#b4b4b4';g.beginPath();g.arc(X(x),Y(time),lit?3.6:2.8,0,7);g.fill()}
+ const side=(d,e)=>{for(let i=0;i<=60;i++){const t=1+(e-1)*i/60;g.lineTo(X(d*light(R.p,t)),Y(t))}};
+ g.strokeStyle=HUES[k];g.globalAlpha=.4;g.lineWidth=1.5;for(const d of[-1,1]){g.beginPath();side(d,END);g.stroke()}
+ g.globalAlpha=.28;g.fillStyle=HUES[k];g.beginPath();side(-1,time);for(let i=60;i>=0;i--){const t=1+(time-1)*i/60;g.lineTo(X(light(R.p,t)),Y(t))}g.fill();
+ g.globalAlpha=1;g.lineWidth=3;for(const d of[-1,1]){g.beginPath();side(d,time);g.stroke()}
+ g.fillStyle='#4d4d4d';g.font='14px "Alegreya Sans",sans-serif';g.textAlign='center';g.fillText('Galaxias; el tiempo avanza hacia arriba',w/2,h-7,w-12)};
+const drawPeak=R=>{const[g,w,h]=fit($('peak'));if(!w)return;const top=42,bot=h-26,X=t=>12+(t-1)/(END-1)*(w-24),Y=v=>Math.max(top,bot-(Math.log10(Math.max(v,.012))+1.93)/3.95*(bot-top));
+ const line=(r,n)=>{g.beginPath();for(let i=8;i<n;i+=4)g.lineTo(X(1+i*DT),Y(r.peak[i]));if(n)g.lineTo(X(1+(n-1)*DT),Y(r.peak[n-1]));g.stroke()};
+ g.strokeStyle='#c8c8c8';g.lineWidth=1;g.beginPath();g.moveTo(12,bot);g.lineTo(w-12,bot);g.stroke();
+ RUNS.forEach((r,i)=>{g.strokeStyle=HUES[i];g.globalAlpha=.4;g.lineWidth=1.5;line(r,r.peak.length)});g.globalAlpha=1;
+ const n=Math.min(R.peak.length,Math.round((time-1)/DT)+1);g.strokeStyle=g.fillStyle=HUES[k];g.lineWidth=3.5;line(R,n);g.beginPath();g.arc(X(1+(n-1)*DT),Y(R.peak[n-1]),5,0,7);g.fill();
+ g.fillStyle='#4d4d4d';g.font='14px "Alegreya Sans",sans-serif';g.textAlign='center';g.fillText('Tiempo (escala vertical logarítmica)',w/2,h-7,w-12)};
+const show=()=>{const R=RUNS[k],n=R.frames.length,i=Math.min(n-1,Math.round((time-1)/DT));drawSheet(R,R.frames[i]);drawCone(R);drawPeak(R);$('boom').hidden=!(R.frames.boom&&i>=n-1)};
+const pick=n=>{k=n;time=run?1:3.4;hold=0;$('case').value=n;$('case').setAttribute('aria-valuetext',$('k'+n).textContent);for(let i=0;i<3;i++){$('k'+i).classList.toggle('on',i===n);$('k'+i).nextElementSibling.classList.toggle('on',i===n)}show()};
+const tick=now=>{const d=Math.min(.05,(now-last)/1000);last=now;if(run&&seen){const R=RUNS[k],stop=1+(R.frames.length-1)*DT;if(time<stop)time=Math.min(stop,time+d*.6);else if((hold+=d)>2){time=1;hold=0}show()}requestAnimationFrame(tick)};
+$('case').addEventListener('input',()=>pick(+$('case').value));for(let i=0;i<3;i++)$('k'+i).addEventListener('click',()=>pick(i));
+const name=()=>$('go').textContent=run?'Pausar':'Reproducir';$('go').addEventListener('click',()=>{run=!run;name()});name();
+const io2=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting});io2.observe($('sheet'));
+const ro2=new ResizeObserver(()=>requestAnimationFrame(show));ro2.observe($('sheet'));ro2.observe($('cone'));
+pick(0);requestAnimationFrame(tick);
+}
+</script></body></html>
